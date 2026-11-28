@@ -9,7 +9,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import backend  # noqa: E402
 from backend import itinerary_agent, supervisor_agent  # noqa: E402
+from langchain_groq import ChatGroq  # noqa: E402
+
+# The evals make many calls in a row and can hit Groq's per-minute token limit.
+# The client waits as long as Groq asks, but by default only retries twice.
+backend.llm = ChatGroq(
+    model=backend.llm.model_name,
+    temperature=backend.llm.temperature,
+    base_url=backend.llm.groq_api_base,
+    max_retries=8,
+)
 
 
 def run_supervisor(query: str) -> dict:
