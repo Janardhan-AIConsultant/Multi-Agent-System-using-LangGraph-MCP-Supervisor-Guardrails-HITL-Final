@@ -9,6 +9,10 @@ The app is deployed on Render:
 - App: https://multi-agent-system-using-langgraph-mcp-drsy.onrender.com/
 - Health check: https://multi-agent-system-using-langgraph-mcp-drsy.onrender.com/health
 
+## Application workflow
+
+![Animated TripMate AI workflow: the supervisor and guardrail check the request, the selected specialist agents run in order, the itinerary agent writes a draft, a person approves it or gives feedback, and the final agent writes the plan. Unrelated or harmful requests are blocked.](docs/workflow.svg)
+
 Key ideas:
 - Multi-agent coordination using LangGraph and MCP
 - Supervisor agent to manage complex workflows
