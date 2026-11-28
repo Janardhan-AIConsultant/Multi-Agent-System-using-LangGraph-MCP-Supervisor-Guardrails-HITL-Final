@@ -48,8 +48,10 @@ function hideError() {
 }
 
 function renderMarkdown(element, markdown) {
-  if (typeof marked !== "undefined") {
-    element.innerHTML = marked.parse(markdown || "");
+  // Model output can contain HTML, so sanitise it before adding it to the page.
+  // If either library did not load, show plain text.
+  if (typeof marked !== "undefined" && typeof DOMPurify !== "undefined") {
+    element.innerHTML = DOMPurify.sanitize(marked.parse(markdown || ""));
   } else {
     element.innerText = markdown || "";
   }

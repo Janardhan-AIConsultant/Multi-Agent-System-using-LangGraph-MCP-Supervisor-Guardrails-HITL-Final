@@ -1,26 +1,21 @@
 """Shared entry points that let the eval tools call the real agents.
 
-Importing backend needs GROQ_API_KEY, GROQ_MODEL and a reachable DATABASE_URL.
-Tavily, AviationStack and OpenWeather are not called.
+Needs GROQ_API_KEY and GROQ_MODEL. No database is used, and Tavily,
+AviationStack and OpenWeather are not called.
 """
 
+import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import backend  # noqa: E402
-from backend import itinerary_agent, supervisor_agent  # noqa: E402
-from langchain_groq import ChatGroq  # noqa: E402
+# The evals make many calls in a row and can hit Groq's per-minute token limit,
+# so allow more retries than the app does. Set before tripmate reads settings.
+os.environ.setdefault("LLM_MAX_RETRIES", "8")
 
-# The evals make many calls in a row and can hit Groq's per-minute token limit.
-# The client waits as long as Groq asks, but by default only retries twice.
-backend.llm = ChatGroq(
-    model=backend.llm.model_name,
-    temperature=backend.llm.temperature,
-    base_url=backend.llm.groq_api_base,
-    max_retries=8,
-)
+from tripmate.agents.itinerary import itinerary_agent  # noqa: E402
+from tripmate.agents.supervisor import supervisor_agent  # noqa: E402
 
 
 def run_supervisor(query: str) -> dict:

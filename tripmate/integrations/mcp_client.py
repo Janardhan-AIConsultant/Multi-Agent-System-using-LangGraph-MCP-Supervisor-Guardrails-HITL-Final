@@ -1,37 +1,17 @@
+"""MCP client for Tavily (HTTP), AviationStack and the local weather server (stdio)."""
+
 import os
 import shutil
 import sys
 from pathlib import Path
 from typing import Any
 
-import certifi
-from dotenv import load_dotenv
-from langchain_groq import ChatGroq
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
+from tripmate import config
 
-# =========================================================
-# Environment setup
-# =========================================================
 
-BASE_DIR = Path(__file__).resolve().parent
-load_dotenv(BASE_DIR / ".env")
-
-os.environ["SSL_CERT_FILE"] = certifi.where()
-os.environ["REQUESTS_CA_BUNDLE"] = certifi.where()
-
-TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
-
-# Support both environment-variable names.
-AVIATION_STACK_API_KEY = (
-    os.getenv("AVIATION_STACK_API_KEY")
-    or os.getenv("AVIATIONSTACK_API_KEY")
-)
-
-OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY")
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-
-WEATHER_SERVER_PATH = BASE_DIR / "custom_weather_mcp_server.py"
+WEATHER_SERVER_PATH = Path(__file__).resolve().parent / "weather_server.py"
 UVX_COMMAND = shutil.which("uvx") or "uvx"
 
 
@@ -61,36 +41,13 @@ def _subprocess_env(**updates: str | None) -> dict[str, str]:
     return env
 
 
-# =========================================================
-# LLM
-# =========================================================
-
-# LLM 
-base_url = os.getenv("GROQ_BASE_URL", "https://api.groq.com").rstrip("/")
-base_url = base_url.removesuffix("/openai/v1")
-
-model_name = os.getenv("GROQ_MODEL")
-if not model_name:
-    raise ValueError("GROQ_MODEL is not set in .env")
-
-llm = ChatGroq(
-    model=model_name,
-    temperature=float(os.getenv("GROQ_TEMPERATURE", 0)),
-    base_url=base_url,
-)
-
-
-# =========================================================
-# MCP client
-# =========================================================
-
 client = MultiServerMCPClient(
     {
         "tavily": {
             "transport": "streamable_http",
             "url": (
                 "https://mcp.tavily.com/mcp/"
-                f"?tavilyApiKey={TAVILY_API_KEY or ''}"
+                f"?tavilyApiKey={config.TAVILY_API_KEY or ''}"
             ),
         },
 
@@ -101,7 +58,7 @@ client = MultiServerMCPClient(
                 "aviationstack-mcp",
             ],
             "env": _subprocess_env(
-                AVIATION_STACK_API_KEY=AVIATION_STACK_API_KEY,
+                AVIATION_STACK_API_KEY=config.AVIATION_STACK_API_KEY,
             ),
         },
 
@@ -117,10 +74,13 @@ client = MultiServerMCPClient(
             ],
 
             "env": _subprocess_env(
-                OPENWEATHER_API_KEY=OPENWEATHER_API_KEY,
+                OPENWEATHER_API_KEY=config.OPENWEATHER_API_KEY,
             ),
         },
-    }
+    },
+    # Raise tool errors so agents can handle them. By default the adapter
+    # returns the error text as if it were the tool's result.
+    handle_tool_errors=False,
 )
 
 
@@ -138,13 +98,13 @@ async def _get_server_tool(
     if server_name == "tavily":
         _require_env(
             "TAVILY_API_KEY",
-            TAVILY_API_KEY,
+            config.TAVILY_API_KEY,
         )
 
     elif server_name == "aviationstack":
         _require_env(
             "AVIATION_STACK_API_KEY",
-            AVIATION_STACK_API_KEY,
+            config.AVIATION_STACK_API_KEY,
         )
 
         if shutil.which("uvx") is None:
@@ -157,7 +117,7 @@ async def _get_server_tool(
     elif server_name == "weather":
         _require_env(
             "OPENWEATHER_API_KEY",
-            OPENWEATHER_API_KEY,
+            config.OPENWEATHER_API_KEY,
         )
 
         if not WEATHER_SERVER_PATH.is_file():
@@ -197,10 +157,6 @@ async def _get_server_tool(
     return tool
 
 
-# =========================================================
-# MCP connection test
-# =========================================================
-
 async def get_all_tools() -> None:
     """
     Test every MCP server independently.
@@ -237,10 +193,6 @@ async def get_all_tools() -> None:
             )
 
 
-# =========================================================
-# Tavily MCP
-# =========================================================
-
 async def tavily_mcp_search(query: str):
     search_tool = await _get_server_tool(
         "tavily",
@@ -253,10 +205,6 @@ async def tavily_mcp_search(query: str):
         }
     )
 
-
-# =========================================================
-# AviationStack MCP
-# =========================================================
 
 async def aviation_mcp_call(
     tool_name: str,
@@ -271,10 +219,6 @@ async def aviation_mcp_call(
         tool_args or {}
     )
 
-
-# =========================================================
-# Weather MCP
-# =========================================================
 
 async def weather_mcp_search(city: str):
     weather_tool = await _get_server_tool(
@@ -300,32 +244,3 @@ async def forecast_mcp_search(city: str):
             "city": city,
         }
     )
-
-
-# =========================================================
-# Destination extractor
-# =========================================================
-
-def extract_destination(query: str) -> str:
-    prompt = f"""
-Extract only the destination city or country from the travel request.
-
-Travel request:
-{query}
-
-Return only the destination name.
-Do not add any explanation.
-"""
-
-    response = llm.invoke(prompt)
-
-    destination = str(
-        response.content
-    ).strip()
-
-    if not destination:
-        raise ValueError(
-            "The destination could not be extracted."
-        )
-
-    return destination

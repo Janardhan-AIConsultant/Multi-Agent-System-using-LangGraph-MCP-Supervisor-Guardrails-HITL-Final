@@ -7,22 +7,22 @@ from deepeval.models import DeepEvalBaseLLM
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 
 from app_under_test import draft_itinerary
-from backend import _json_from_llm, llm
+from tripmate.llm import chat_model, parse_json
 
 
 class GroqJudge(DeepEvalBaseLLM):
     def load_model(self):
-        return llm
+        return chat_model
 
     def generate(self, prompt: str, schema=None):
-        text = str(llm.invoke(prompt).content)
-        return schema.model_validate(_json_from_llm(text)) if schema else text
+        text = str(chat_model.invoke(prompt).content)
+        return schema.model_validate(parse_json(text)) if schema else text
 
     async def a_generate(self, prompt: str, schema=None):
         return self.generate(prompt, schema)
 
     def get_model_name(self):
-        return llm.model_name
+        return chat_model.model_name
 
 
 QUERIES = [

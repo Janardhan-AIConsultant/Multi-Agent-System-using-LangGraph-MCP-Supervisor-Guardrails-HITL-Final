@@ -1,3 +1,8 @@
+"""MCP server exposing OpenWeather current weather and forecast tools.
+
+It runs as a separate process, so it does not import the tripmate package.
+"""
+
 import os
 from pathlib import Path
 from typing import Any
@@ -7,8 +12,8 @@ from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 
 
-BASE_DIR = Path(__file__).resolve().parent
-load_dotenv(BASE_DIR / ".env")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(PROJECT_ROOT / ".env")
 
 mcp = FastMCP("Weather MCP Server")
 
@@ -59,10 +64,18 @@ def _request_json(
                 f"{failed_response.text[:500]}"
             )
 
+        # The exception text contains the request URL, which holds the API
+        # key, so only the status or error type is reported.
+        status = (
+            failed_response.status_code
+            if failed_response is not None
+            else type(exc).__name__
+        )
+
         raise RuntimeError(
             f"OpenWeather request failed: "
-            f"{exc}.{details}"
-        ) from exc
+            f"{status}.{details}"
+        ) from None
 
 
 @mcp.tool()
@@ -144,7 +157,7 @@ def get_forecast(
 
 
 if __name__ == "__main__":
-    # mcp_client.py launches this as a stdio subprocess.
+    # mcp_client launches this file as a stdio subprocess.
     mcp.run(
         transport="stdio",
     )

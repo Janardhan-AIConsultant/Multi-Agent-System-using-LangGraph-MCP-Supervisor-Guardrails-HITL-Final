@@ -1,4 +1,4 @@
-# CI: promptfoo, DeepEval and Giskard. CD: Render deploy hook.
+# CI: unit tests, then promptfoo, DeepEval and Giskard. CD: Render deploy hook.
 #
 # Repository settings > Secrets and variables > Actions:
 #   Secret   GROQ_API_KEY            used by all evals
@@ -24,29 +24,41 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # No keys, database or model tokens needed, so this runs first.
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11" # same as the Dockerfile
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Compile Python files
+        run: python -m compileall -q app.py tripmate evals tests
+
+      - name: Unit and workflow tests
+        run: python -m pytest tests -v
+
   evals:
     name: Evals
+    needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
-
-    # backend.py connects to Postgres on import. This one is thrown away.
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: postgres
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
 
     env:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres?sslmode=disable
       DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
       GISKARD_TELEMETRY_DISABLED: "1"
       PROMPTFOO_DISABLE_TELEMETRY: "1"
@@ -76,9 +88,6 @@ jobs:
 
       - name: Install dependencies
         run: pip install -r evals/requirements.txt
-
-      - name: Compile Python files
-        run: python -m compileall -q app.py backend.py mcp_client.py custom_weather_mcp_server.py evals
 
       - name: promptfoo (guardrail and routing)
         run: npx -y promptfoo@0.126.0 eval -c evals/promptfooconfig.yaml --no-cache --no-share --max-concurrency 1
