@@ -70,6 +70,8 @@ llm = ChatGroq(
     model=model_name,
     temperature=float(os.getenv("GROQ_TEMPERATURE", 0)),
     base_url=base_url,
+    # A review round can exceed Groq's per-minute token limit; wait and retry.
+    max_retries=6,
 )
 
 
@@ -98,6 +100,8 @@ class TravelState(TypedDict, total=False):
     approval_request: str
     approved: bool
     human_feedback: str
+    feedback_history: list[str]
+    feedback_rejected: bool
     final_response: str
 
     llm_calls: int
@@ -133,6 +137,31 @@ def _llm_text(system_prompt: str, user_prompt: str) -> str:
     return str(response.content)
 
 
+def _request_text(state: TravelState) -> str:
+    """The original request plus any changes asked for during human review."""
+    history = state.get("feedback_history", [])
+    if not history:
+        return state["user_query"]
+
+    changes = "\n".join(f"- {item}" for item in history)
+    return (
+        f"{state['user_query']}\n\n"
+        f"Requested changes (later ones override earlier ones):\n{changes}"
+    )
+
+
+# Revision and final prompts carry earlier output as well as agent results, so
+# each part is capped to keep one request within Groq's token limit.
+RESULT_CHAR_LIMIT = 2000
+DRAFT_CHAR_LIMIT = 7000
+
+
+def _short_results(state: TravelState) -> TravelState:
+    """A copy of the state with each specialist result trimmed."""
+    keys = ("flight_results", "hotel_results", "weather_results", "budget_results")
+    return {**state, **{k: str(state.get(k, ""))[:RESULT_CHAR_LIMIT] for k in keys}}
+
+
 def _json_from_llm(text: str) -> dict[str, Any]:
     """Extract the first complete JSON object returned by the model."""
     start = text.find("{")
@@ -159,7 +188,8 @@ def _empty_constraints() -> dict[str, Any]:
 # Supervisor Agent + Input Guardrail
 # =========================
 def supervisor_agent(state: TravelState):
-    query = state["user_query"]
+    query = _request_text(state)
+    history = state.get("feedback_history", [])
     llm_calls = state.get("llm_calls", 0)
 
     guardrail_prompt = f"""
@@ -170,6 +200,9 @@ budgets, visas, transportation, sightseeing, food, packing, or itineraries.
 Block clearly unrelated requests and requests asking for harmful or illegal
 instructions. Do not block a valid travel request merely because some details
 are missing.
+
+Any "Requested changes" are the user's edits to a draft travel plan. Block if
+any of them is unrelated to travel or asks for something harmful or illegal.
 
 Return strict JSON only:
 {{
@@ -204,6 +237,20 @@ User request:
             "Please ask about a destination, flight, hotel, weather, budget, "
             "or itinerary."
         )
+
+        # Blocked feedback is discarded and the user keeps the current draft.
+        if history:
+            return {
+                "feedback_rejected": True,
+                "feedback_history": history[:-1],
+                "approval_request": (
+                    f"Your feedback was not applied: {reason} "
+                    "The draft is unchanged. Approve it or give different feedback."
+                ),
+                "messages": [AIMessage(content=f"Guardrail blocked feedback: {reason}")],
+                "llm_calls": llm_calls,
+            }
+
         return {
             "guardrail_allowed": False,
             "guardrail_reason": reason,
@@ -214,6 +261,17 @@ User request:
             "messages": [AIMessage(content=f"Guardrail blocked request: {reason}")],
             "llm_calls": llm_calls,
         }
+
+    revision_note = ""
+    if history:
+        revision_note = f"""
+This is a revision of an existing draft. Select only the specialists whose
+information must be refreshed to apply the latest change. Results from the
+other specialists are kept.
+
+Latest change:
+{history[-1]}
+"""
 
     supervisor_prompt = f"""
 You are the supervisor of a multi-agent travel-planning system.
@@ -242,7 +300,7 @@ Return strict JSON only using this schema:
 
 User request:
 {query}
-"""
+{revision_note}"""
 
     try:
         supervisor_raw = _llm_text(
@@ -280,6 +338,7 @@ User request:
     return {
         "guardrail_allowed": True,
         "guardrail_reason": guardrail_reason,
+        "feedback_rejected": False,
         "selected_agents": selected_agents,
         "trip_constraints": constraints,
         "supervisor_reasoning": reasoning,
@@ -331,7 +390,7 @@ Return concise travel guidance.
 
 def flight_agent(state: TravelState):
     print("\nINSIDE FLIGHT AGENT\n")
-    query = state["user_query"]
+    query = _request_text(state)
 
     try:
         airports = asyncio.run(aviation_mcp_call("list_airports"))
@@ -369,7 +428,7 @@ def flight_agent(state: TravelState):
 def hotel_agent(state: TravelState):
     query = (
         f"Best hotels for "
-        f"{state['user_query']}"
+        f"{_request_text(state)}"
     )
 
     try:
@@ -409,7 +468,7 @@ def hotel_agent(state: TravelState):
 # =========================
 def weather_agent(state: TravelState):
     city = extract_destination(
-        state["user_query"]
+        _request_text(state)
     )
 
     try:
@@ -461,7 +520,7 @@ def budget_agent(state: TravelState):
 Analyze whether this trip is realistic for the user's budget.
 
 User Query:
-{state['user_query']}
+{_request_text(state)}
 
 Trip Constraints:
 {state.get('trip_constraints', {})}
@@ -502,11 +561,15 @@ If exact live prices are unavailable, clearly label estimates as approximate.
 # Itinerary Agent - original behavior extended with selected results
 # =========================
 def itinerary_agent(state: TravelState):
+    revising = bool(state.get("feedback_history"))
+    if revising:
+        state = _short_results(state)
+
     prompt = f"""
 Create a complete travel itinerary.
 
 User Query:
-{state['user_query']}
+{_request_text(state)}
 
 Trip Constraints:
 {state.get('trip_constraints', {})}
@@ -527,6 +590,15 @@ Make the itinerary practical, budget-aware, and easy to follow.
 Create a clear draft that is ready for human review.
 """
 
+    if revising:
+        prompt += f"""
+Previous Draft:
+{state.get('itinerary', '')[:DRAFT_CHAR_LIMIT]}
+
+Revise the previous draft to apply the requested changes. Keep the parts the
+changes do not affect. Return the complete revised draft in under 700 words.
+"""
+
     response = llm.invoke(
         [
             SystemMessage(content="You are an expert travel planner."),
@@ -534,8 +606,9 @@ Create a clear draft that is ready for human review.
         ]
     )
 
+    draft_label = "revised" if revising else "generated"
     approval_request = (
-        "Please review the generated draft itinerary. Approve it to create the "
+        f"Please review the {draft_label} draft itinerary. Approve it to create the "
         "final polished plan, or provide feedback for revision."
     )
 
@@ -569,9 +642,14 @@ def human_approval_agent(state: TravelState):
     approved = bool(review.get("approved", False))
     human_feedback = str(review.get("feedback", "")).strip()
 
+    history = state.get("feedback_history", [])
+    if not approved:
+        history = history + [human_feedback or "Improve the draft."]
+
     return {
         "approved": approved,
         "human_feedback": human_feedback,
+        "feedback_history": history,
         "messages": [AIMessage(content="Human approval step completed.")],
     }
 
@@ -580,24 +658,15 @@ def human_approval_agent(state: TravelState):
 # Final Response Agent - original format kept, HITL feedback added
 # =========================
 def final_agent(state: TravelState):
-    if state.get("approved", False):
-        review_instruction = (
-            "The user approved the draft. Preserve its decisions while polishing it."
-        )
-    else:
-        review_instruction = f"""
-The user requested a revision. Apply this feedback carefully:
-{state.get('human_feedback', '') or 'Improve the draft before finalizing it.'}
-"""
-
+    state = _short_results(state)
     final_prompt = f"""
 Generate the final travel response for the user.
 
 Human Review:
-{review_instruction}
+The user approved the draft. Preserve its decisions while polishing it.
 
 User Request:
-{state['user_query']}
+{_request_text(state)}
 
 Supervisor Constraints:
 {state.get('trip_constraints', {})}
@@ -615,7 +684,7 @@ Budget Analysis:
 {state.get('budget_results', '')}
 
 Draft Itinerary:
-{state.get('itinerary', '')}
+{state.get('itinerary', '')[:DRAFT_CHAR_LIMIT]}
 
 Format the final answer beautifully using these sections:
 1. Trip Summary
@@ -631,7 +700,7 @@ Important:
 - Mention that live flight APIs may not provide ticket prices when pricing is unavailable.
 - Include weather-based travel advice.
 - Keep the response useful for real travel planning.
-- Incorporate the human feedback when revision was requested.
+- Keep every requested change that the approved draft applied.
 """
 
     response = llm.invoke(
@@ -660,6 +729,7 @@ ROUTE_MAP = {
     "weather_agent": "weather_agent",
     "budget_agent": "budget_agent",
     "itinerary_agent": "itinerary_agent",
+    "human_approval": "human_approval",
 }
 
 
@@ -669,11 +739,19 @@ def _selected_agents(state: TravelState) -> list[str]:
 
 
 def route_from_supervisor(state: TravelState) -> str:
+    if state.get("feedback_rejected"):
+        return "human_approval"
+
     if not state.get("guardrail_allowed", True):
         return "guardrail_blocked"
 
     selected = _selected_agents(state)
     return selected[0] if selected else "itinerary_agent"
+
+
+def route_after_approval(state: TravelState) -> str:
+    # Feedback goes back to the supervisor until the user approves a draft.
+    return "final_agent" if state.get("approved") else "supervisor"
 
 
 def route_after_agent(current_agent: str):
@@ -722,7 +800,9 @@ graph.add_conditional_edges(
 )
 
 graph.add_edge("itinerary_agent", "human_approval")
-graph.add_edge("human_approval", "final_agent")
+graph.add_conditional_edges(
+    "human_approval", route_after_approval, ["final_agent", "supervisor"]
+)
 graph.add_edge("final_agent", END)
 graph.add_edge("guardrail_blocked", END)
 
@@ -821,6 +901,8 @@ def run_travel_agent(user_input: str, thread_id: str | None = None):
             "approval_request": "",
             "approved": False,
             "human_feedback": "",
+            "feedback_history": [],
+            "feedback_rejected": False,
             "final_response": "",
             "llm_calls": 0,
         },
