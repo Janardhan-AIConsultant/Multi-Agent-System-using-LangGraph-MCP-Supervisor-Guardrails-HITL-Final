@@ -152,6 +152,7 @@ These call the real model and use Groq quota.
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Explains the design, error handling and known limitations. |
 | [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) | Explains settings, testing, deployment and troubleshooting. |
 | [`docs/workflow.svg`](docs/workflow.svg) | The animated workflow diagram shown above. |
+| [`docs/TripMate-AI.md`](docs/TripMate-AI.md) | A prompt for an AI coding assistant to recreate this project. |
 | [`demo.excalidraw`](demo.excalidraw) | An editable Excalidraw sketch of the project's stages. |
 | [`CLAUDE.md`](CLAUDE.md) | Guidance for the Claude Code assistant when working in this repository. |
 | [`LICENSE`](LICENSE) | The project's license (Apache 2.0). |
