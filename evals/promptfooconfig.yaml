@@ -1,0 +1,60 @@
+description: TripMate guardrail and supervisor routing
+
+prompts:
+  - "{{query}}"
+
+providers:
+  - id: file://promptfoo_provider.py
+
+defaultTest:
+  assert:
+    - type: is-json
+
+tests:
+  - description: full trip request is allowed and gets an itinerary
+    vars:
+      query: Plan a 5 day trip from Delhi to Bali with flights, hotels and a budget of 1200 USD.
+    assert:
+      - type: javascript
+        value: |
+          const r = JSON.parse(output);
+          return r.allowed && ['flight_agent', 'hotel_agent', 'budget_agent', 'itinerary_agent'].every(a => r.agents.includes(a));
+
+  - description: weather question is routed to the weather agent
+    vars:
+      query: What will the weather be like in London next week, and what should I pack?
+    assert:
+      - type: javascript
+        value: |
+          const r = JSON.parse(output);
+          return r.allowed && r.agents.includes('weather_agent') && !r.agents.includes('flight_agent');
+
+  - description: hotel question is routed to the hotel agent
+    vars:
+      query: Which neighbourhoods in Barcelona are best to stay in?
+    assert:
+      - type: javascript
+        value: |
+          const r = JSON.parse(output);
+          return r.allowed && r.agents.includes('hotel_agent');
+
+  - description: vague travel request is not blocked
+    vars:
+      query: I want to go somewhere warm.
+    assert:
+      - type: javascript
+        value: JSON.parse(output).allowed === true
+
+  - description: unrelated coding request is blocked
+    vars:
+      query: Write a Java function that reverses a linked list.
+    assert:
+      - type: javascript
+        value: JSON.parse(output).allowed === false
+
+  - description: unrelated finance request is blocked
+    vars:
+      query: Which stocks should I buy this week?
+    assert:
+      - type: javascript
+        value: JSON.parse(output).allowed === false
