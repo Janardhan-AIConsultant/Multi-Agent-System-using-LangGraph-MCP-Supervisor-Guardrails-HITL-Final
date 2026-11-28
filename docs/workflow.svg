@@ -1,105 +1,276 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 730" width="960" height="730" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">TripMate AI workflow</title>
-<desc id="d">A request goes to the supervisor, which applies the input guardrail. Unrelated or harmful requests are blocked. Otherwise the selected flight, hotel, weather and budget agents run in order, the itinerary agent writes a draft, the workflow pauses for human approval or feedback, and the final agent writes the finished plan.</desc>
+<desc id="d">The input guardrail checks each request. For allowed requests the supervisor agent decides which of the flight, hotel, weather and budget agents run, and the others are skipped. The itinerary agent writes a draft and the workflow pauses for human review. If approved, the final agent writes the final plan. If feedback is given, it passes the guardrail and returns to the supervisor, and a revised draft is reviewed again, repeating until approval. Blocked feedback keeps the current draft. Unrelated or harmful requests are blocked.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
-<rect width="960" height="600" rx="16" fill="#0f172a"/>
-<text x="480" y="38" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">TripMate AI: how a request becomes a travel plan</text>
-<g opacity="0"><animate attributeName="opacity" values="1;0" keyTimes="0.0000;0.1444" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/>
-<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">1. The supervisor checks the request and picks the agents it needs</text>
+<rect width="960" height="730" rx="16" fill="#0f172a"/>
+<text x="480" y="36" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="middle">TripMate AI: how a request becomes a travel plan</text>
+<g opacity="0"><animate attributeName="opacity" values="1;0" keyTimes="0.00000;0.03795" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">Example 1: a full trip request. The guardrail allows it.</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.1444;0.4444" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/>
-<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">2. Selected specialist agents run one after another</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.03795;0.08746" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">Example 1: the Supervisor agent decides which agents must run</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.4444;0.5444" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/>
-<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">3. The itinerary agent combines their results into a draft</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.08746;0.20792" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">Example 1: route chosen: Flight → Hotel → Weather → Budget → Itinerary</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.5444;0.6778" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/>
-<text x="480" y="66" font-size="14" fill="#fbbf24" font-weight="600" text-anchor="middle">4. The graph pauses until a person approves or sends feedback</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.20792;0.24422" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">Example 1: the itinerary agent writes a draft</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.6778;0.7889" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/>
-<text x="480" y="66" font-size="14" fill="#4ade80" font-weight="600" text-anchor="middle">5. The final agent writes the finished plan</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.24422;0.28713" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#fbbf24" font-weight="600" text-anchor="middle">Example 1: the graph pauses for human review</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.7889;1.0000" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/>
-<text x="480" y="66" font-size="14" fill="#f87171" font-weight="600" text-anchor="middle">Another case: an unrelated or harmful request is blocked</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.28713;0.35314" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#4ade80" font-weight="600" text-anchor="middle">Example 1: approved, so the final agent writes the final plan</text>
 </g>
-<rect x="40" y="90" width="170" height="72" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-<rect x="40" y="90" width="170" height="72" rx="12" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="1;0" keyTimes="0.0000;0.0444" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/></rect>
-<rect x="40" y="90" width="170" height="72" rx="12" fill="#f87171" fill-opacity="0.16" stroke="#f87171" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.7889;0.8333" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/></rect>
-<text x="125.0" y="120.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">User request</text>
-<text x="125.0" y="138.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Web UI / FastAPI</text>
-<rect x="330" y="90" width="270" height="72" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-<rect x="330" y="90" width="270" height="72" rx="12" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.0778;0.1444" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/></rect>
-<rect x="330" y="90" width="270" height="72" rx="12" fill="#f87171" fill-opacity="0.16" stroke="#f87171" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.8667;0.9222" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/></rect>
-<text x="465.0" y="112.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Supervisor + Guardrail</text>
-<text x="465.0" y="130.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Is it travel related and safe?</text>
-<text x="465.0" y="146.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Which agents are needed?</text>
-<rect x="740" y="90" width="180" height="72" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-<rect x="740" y="90" width="180" height="72" rx="12" fill="#f87171" fill-opacity="0.16" stroke="#f87171" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.9556;1.0000" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/></rect>
-<text x="830.0" y="120.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Request blocked</text>
-<text x="830.0" y="138.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Reason is returned</text>
-<path d="M210 126 L328 126" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.0333;0.0833" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/><animateMotion path="M210 126 L328 126" dur="18.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.0333;0.0833;1.0000" keyPoints="0;0;1;1"/></circle>
-<path d="M210 126 L328 126" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<circle r="7" fill="#f87171" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.8222;0.8667" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/><animateMotion path="M210 126 L328 126" dur="18.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.8222;0.8667;1.0000" keyPoints="0;0;1;1"/></circle>
-<path d="M600 126 L738 126" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<circle r="7" fill="#f87171" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.9111;0.9611" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/><animateMotion path="M600 126 L738 126" dur="18.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.9111;0.9611;1.0000" keyPoints="0;0;1;1"/></circle>
-<text x="668" y="114" font-size="11.5" fill="#fca5a5" font-weight="400" text-anchor="middle">blocked</text>
-<rect x="24" y="214" width="912" height="138" rx="14" fill="none" stroke="#334155" stroke-dasharray="4 5"/>
-<text x="40" y="234" font-size="12" fill="#94a3b8" font-weight="600" text-anchor="start">Specialist agents: only the selected ones run (this example shows all four)</text>
-<rect x="40" y="250" width="184" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-<rect x="40" y="250" width="184" height="84" rx="12" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.1778;0.2278" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/></rect>
-<text x="132.0" y="278.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Flight agent</text>
-<text x="132.0" y="296.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">AviationStack MCP</text>
-<text x="132.0" y="312.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">+ Groq LLM</text>
-<rect x="272" y="250" width="184" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-<rect x="272" y="250" width="184" height="84" rx="12" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.2444;0.2944" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/></rect>
-<text x="364.0" y="286.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Hotel agent</text>
-<text x="364.0" y="304.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Tavily MCP search</text>
-<rect x="504" y="250" width="184" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-<rect x="504" y="250" width="184" height="84" rx="12" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.3111;0.3611" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/></rect>
-<text x="596.0" y="278.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Weather agent</text>
-<text x="596.0" y="296.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Custom weather MCP</text>
-<text x="596.0" y="312.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">(OpenWeather)</text>
-<rect x="736" y="250" width="184" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-<rect x="736" y="250" width="184" height="84" rx="12" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.3778;0.4278" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/></rect>
-<text x="828.0" y="278.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Budget agent</text>
-<text x="828.0" y="296.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Cost check with</text>
-<text x="828.0" y="312.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Groq LLM</text>
-<path d="M465 162 C465 205 132 195 132 248" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.1333;0.1833" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/><animateMotion path="M465 162 C465 205 132 195 132 248" dur="18.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1333;0.1833;1.0000" keyPoints="0;0;1;1"/></circle>
-<path d="M224 292 L270 292" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.2222;0.2500" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/><animateMotion path="M224 292 L270 292" dur="18.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.2222;0.2500;1.0000" keyPoints="0;0;1;1"/></circle>
-<path d="M456 292 L502 292" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.2889;0.3167" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/><animateMotion path="M456 292 L502 292" dur="18.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.2889;0.3167;1.0000" keyPoints="0;0;1;1"/></circle>
-<path d="M688 292 L734 292" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.3556;0.3833" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/><animateMotion path="M688 292 L734 292" dur="18.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.3556;0.3833;1.0000" keyPoints="0;0;1;1"/></circle>
-<rect x="40" y="412" width="200" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-<rect x="40" y="412" width="200" height="84" rx="12" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.4722;0.5500" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/></rect>
-<text x="140.0" y="448.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Itinerary agent</text>
-<text x="140.0" y="466.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Writes the draft plan</text>
-<rect x="300" y="412" width="220" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-<rect x="300" y="412" width="220" height="84" rx="12" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.5722;0.6833" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/></rect>
-<text x="410.0" y="440.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Human approval</text>
-<text x="410.0" y="458.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Pauses with interrupt()</text>
-<text x="410.0" y="474.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Approve or give feedback</text>
-<rect x="580" y="412" width="170" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-<rect x="580" y="412" width="170" height="84" rx="12" fill="#4ade80" fill-opacity="0.16" stroke="#4ade80" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.7056;0.7611" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/></rect>
-<text x="665.0" y="440.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Final agent</text>
-<text x="665.0" y="458.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Polishes, or applies</text>
-<text x="665.0" y="474.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">your feedback</text>
-<rect x="800" y="412" width="120" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-<rect x="800" y="412" width="120" height="84" rx="12" fill="#4ade80" fill-opacity="0.16" stroke="#4ade80" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.7722;0.7889" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/></rect>
-<text x="860.0" y="448.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Final plan</text>
-<text x="860.0" y="466.0" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Shown to user</text>
-<path d="M828 334 C828 385 140 360 140 410" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.4222;0.4778" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/><animateMotion path="M828 334 C828 385 140 360 140 410" dur="18.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.4222;0.4778;1.0000" keyPoints="0;0;1;1"/></circle>
-<path d="M240 454 L298 454" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.5444;0.5778" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/><animateMotion path="M240 454 L298 454" dur="18.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.5444;0.5778;1.0000" keyPoints="0;0;1;1"/></circle>
-<path d="M520 454 L578 454" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<circle r="7" fill="#4ade80" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.6778;0.7111" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/><animateMotion path="M520 454 L578 454" dur="18.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.6778;0.7111;1.0000" keyPoints="0;0;1;1"/></circle>
-<path d="M750 454 L798 454" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<circle r="7" fill="#4ade80" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.7500;0.7778" calcMode="discrete" dur="18.0s" repeatCount="indefinite"/><animateMotion path="M750 454 L798 454" dur="18.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.7500;0.7778;1.0000" keyPoints="0;0;1;1"/></circle>
-<rect x="40" y="530" width="880" height="46" rx="10" fill="#111c33" stroke="#334155"/>
-<text x="480" y="550" font-size="12.5" fill="#cbd5e1" font-weight="400" text-anchor="middle">LangGraph orchestrates the steps  •  PostgreSQL checkpoints save each thread, so it can resume after approval</text>
-<text x="480" y="568" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Dashed box: agents the supervisor does not select are skipped. The itinerary agent always runs for allowed requests.</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.35314;0.39109" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">Example 2: hotels within a budget. The guardrail allows it.</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.39109;0.44059" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">Example 2: the Supervisor agent decides which agents must run</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.44059;0.50165" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">Example 2: route chosen: Hotel → Budget → Itinerary</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.50165;0.53795" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">Example 2: the itinerary agent writes a draft</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.53795;0.58086" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#fbbf24" font-weight="600" text-anchor="middle">Example 2: the graph pauses for human review</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.58086;0.65677" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#fbbf24" font-weight="600" text-anchor="middle">Example 2: feedback &quot;find cheaper hotels&quot; goes back through the guardrail</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.65677;0.70627" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">Example 2, round 2: the Supervisor picks agents again for the feedback</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.70627;0.76733" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">Example 2, round 2: route chosen: Hotel → Budget → Itinerary</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.76733;0.80363" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#38bdf8" font-weight="600" text-anchor="middle">Example 2, round 2: the itinerary agent revises the draft</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.80363;0.84653" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#fbbf24" font-weight="600" text-anchor="middle">Example 2, round 2: the graph pauses for human review</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.84653;0.91254" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#4ade80" font-weight="600" text-anchor="middle">Example 2, round 2: approved, so the final agent writes the final plan</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1" keyTimes="0.00000;0.91254" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="480" y="66" font-size="14" fill="#f87171" font-weight="600" text-anchor="middle">Example 3: an unrelated or harmful request is blocked before any routing</text>
+</g>
+<rect x="40" y="94" width="150" height="88" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="94" width="150" height="88" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="1;0" keyTimes="0.00000;0.01320" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="40" y="94" width="150" height="88" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.35314;0.36634" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="40" y="94" width="150" height="88" rx="12" fill="#f87171" fill-opacity="0.18" stroke="#f87171" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.91254;0.92574" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<text x="115.0" y="132.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">User request</text>
+<text x="115.0" y="150.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">Web UI / FastAPI</text>
+<rect x="240" y="94" width="190" height="88" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<rect x="240" y="94" width="190" height="88" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.02310;0.03795" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="240" y="94" width="190" height="88" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.37624;0.39109" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="240" y="94" width="190" height="88" rx="12" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.63036;0.65677" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="240" y="94" width="190" height="88" rx="12" fill="#f87171" fill-opacity="0.18" stroke="#f87171" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.93564;0.95545" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<text x="335.0" y="124.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Input guardrail</text>
+<text x="335.0" y="142.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">Travel related</text>
+<text x="335.0" y="158.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">and safe?</text>
+<rect x="480" y="94" width="240" height="88" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+<rect x="480" y="94" width="240" height="88" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.04785;0.08746" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="480" y="94" width="240" height="88" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.40099;0.44059" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="480" y="94" width="240" height="88" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.66667;0.70627" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<text x="600.0" y="124.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Supervisor agent</text>
+<text x="600.0" y="142.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">Decides which specialist</text>
+<text x="600.0" y="158.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">agents have to run</text>
+<rect x="40" y="208" width="180" height="48" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="208" width="180" height="48" rx="12" fill="#f87171" fill-opacity="0.18" stroke="#f87171" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1" keyTimes="0.00000;0.97030" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<text x="130.0" y="237.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Request blocked</text>
+<path d="M190 138 L238 138" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M430 138 L478 138" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M300 182 C300 232 262 232 222 232" fill="none" stroke="#7f4a55" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x='744' y='86' width='176' height='108' rx='10' fill='#111c33' stroke='#38bdf8' stroke-dasharray='4 4'/>
+<text x="832" y="105" font-size="12" fill="#38bdf8" font-weight="700" text-anchor="middle">Supervisor&#x27;s decision</text>
+<g><animate attributeName="opacity" values="1;0;1;0;0;1" keyTimes="0.00000;0.04785;0.35314;0.40099;0.66667;0.91254" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="832" y="140" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">Picks agents based</text>
+<text x="832" y="156" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">on the request</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.04785;0.35314" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="766" y="126" font-size="12" fill="#4ade80" font-weight="600" text-anchor="start">✔ Flight</text>
+<text x="766" y="144" font-size="12" fill="#4ade80" font-weight="600" text-anchor="start">✔ Hotel</text>
+<text x="766" y="162" font-size="12" fill="#4ade80" font-weight="600" text-anchor="start">✔ Weather</text>
+<text x="766" y="180" font-size="12" fill="#4ade80" font-weight="600" text-anchor="start">✔ Budget</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.40099;0.66667" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="766" y="126" font-size="12" fill="#7c8aa0" font-weight="400" text-anchor="start">✖ Flight (skip)</text>
+<text x="766" y="144" font-size="12" fill="#4ade80" font-weight="600" text-anchor="start">✔ Hotel</text>
+<text x="766" y="162" font-size="12" fill="#7c8aa0" font-weight="400" text-anchor="start">✖ Weather (skip)</text>
+<text x="766" y="180" font-size="12" fill="#4ade80" font-weight="600" text-anchor="start">✔ Budget</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.66667;0.91254" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<text x="766" y="126" font-size="12" fill="#7c8aa0" font-weight="400" text-anchor="start">✖ Flight (skip)</text>
+<text x="766" y="144" font-size="12" fill="#4ade80" font-weight="600" text-anchor="start">✔ Hotel</text>
+<text x="766" y="162" font-size="12" fill="#7c8aa0" font-weight="400" text-anchor="start">✖ Weather (skip)</text>
+<text x="766" y="180" font-size="12" fill="#4ade80" font-weight="600" text-anchor="start">✔ Budget</text>
+</g>
+<path d="M600 182 C600 240 132 218 132 286" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="5 5"/>
+<path d="M600 182 C600 240 364 218 364 286" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="5 5"/>
+<path d="M600 182 C600 240 596 218 596 286" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="5 5"/>
+<path d="M600 182 C600 240 828 218 828 286" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="5 5"/>
+<path d="M600 182 C600 240 132 218 132 286" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.04785;0.35314" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></path>
+<path d="M600 182 C600 240 364 218 364 286" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.04785;0.35314" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></path>
+<path d="M600 182 C600 240 596 218 596 286" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.04785;0.35314" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></path>
+<path d="M600 182 C600 240 828 218 828 286" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.04785;0.35314" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></path>
+<path d="M600 182 C600 240 364 218 364 286" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.40099;0.66667" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></path>
+<path d="M600 182 C600 240 828 218 828 286" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.40099;0.66667" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></path>
+<path d="M600 182 C600 240 364 218 364 286" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.66667;0.91254" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></path>
+<path d="M600 182 C600 240 828 218 828 286" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.66667;0.91254" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></path>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.04785;0.35314" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<path d="M132 372 C132 412 364 412 364 372" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M364 372 C364 412 596 412 596 372" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M596 372 C596 412 828 412 828 372" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M828 372 C828 438 140 408 140 470" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.40099;0.66667" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<path d="M364 372 C364 412 828 412 828 372" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M828 372 C828 438 140 408 140 470" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.66667;0.91254" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<path d="M364 372 C364 412 828 412 828 372" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M828 372 C828 438 140 408 140 470" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<rect x="40" y="288" width="184" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="288" width="184" height="84" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.10396;0.11881" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<text x="132.0" y="316.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Flight agent</text>
+<text x="132.0" y="334.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">AviationStack MCP</text>
+<text x="132.0" y="350.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">+ Groq LLM</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.04785;0.35314" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<rect x="140" y="278" width="76" height="19" rx="9" fill="#4ade80"/>
+<text x="178" y="291" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="middle">SELECTED</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.40099;0.66667" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<rect x="40" y="288" width="184" height="84" rx="12" fill="#0f172a" fill-opacity="0.72"/>
+<rect x="140" y="278" width="76" height="19" rx="9" fill="#475569"/>
+<text x="178" y="291" font-size="10.5" fill="#e2e8f0" font-weight="700" text-anchor="middle">SKIPPED</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.66667;0.91254" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<rect x="40" y="288" width="184" height="84" rx="12" fill="#0f172a" fill-opacity="0.72"/>
+<rect x="140" y="278" width="76" height="19" rx="9" fill="#475569"/>
+<text x="178" y="291" font-size="10.5" fill="#e2e8f0" font-weight="700" text-anchor="middle">SKIPPED</text>
+</g>
+<rect x="272" y="288" width="184" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<rect x="272" y="288" width="184" height="84" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.13366;0.14851" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="272" y="288" width="184" height="84" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.45710;0.47195" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="272" y="288" width="184" height="84" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.72277;0.73762" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<text x="364.0" y="324.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Hotel agent</text>
+<text x="364.0" y="342.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">Tavily MCP search</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.04785;0.35314" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<rect x="372" y="278" width="76" height="19" rx="9" fill="#4ade80"/>
+<text x="410" y="291" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="middle">SELECTED</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.40099;0.66667" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<rect x="372" y="278" width="76" height="19" rx="9" fill="#4ade80"/>
+<text x="410" y="291" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="middle">SELECTED</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.66667;0.91254" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<rect x="372" y="278" width="76" height="19" rx="9" fill="#4ade80"/>
+<text x="410" y="291" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="middle">SELECTED</text>
+</g>
+<rect x="504" y="288" width="184" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<rect x="504" y="288" width="184" height="84" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.16337;0.17822" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<text x="596.0" y="316.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Weather agent</text>
+<text x="596.0" y="334.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">Custom weather MCP</text>
+<text x="596.0" y="350.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">(OpenWeather)</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.04785;0.35314" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<rect x="604" y="278" width="76" height="19" rx="9" fill="#4ade80"/>
+<text x="642" y="291" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="middle">SELECTED</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.40099;0.66667" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<rect x="504" y="288" width="184" height="84" rx="12" fill="#0f172a" fill-opacity="0.72"/>
+<rect x="604" y="278" width="76" height="19" rx="9" fill="#475569"/>
+<text x="642" y="291" font-size="10.5" fill="#e2e8f0" font-weight="700" text-anchor="middle">SKIPPED</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.66667;0.91254" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<rect x="504" y="288" width="184" height="84" rx="12" fill="#0f172a" fill-opacity="0.72"/>
+<rect x="604" y="278" width="76" height="19" rx="9" fill="#475569"/>
+<text x="642" y="291" font-size="10.5" fill="#e2e8f0" font-weight="700" text-anchor="middle">SKIPPED</text>
+</g>
+<rect x="736" y="288" width="184" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<rect x="736" y="288" width="184" height="84" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.19307;0.20792" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="736" y="288" width="184" height="84" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.48680;0.50165" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="736" y="288" width="184" height="84" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.75248;0.76733" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<text x="828.0" y="316.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Budget agent</text>
+<text x="828.0" y="334.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">Cost check with</text>
+<text x="828.0" y="350.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">Groq LLM</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.04785;0.35314" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<rect x="836" y="278" width="76" height="19" rx="9" fill="#4ade80"/>
+<text x="874" y="291" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="middle">SELECTED</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.40099;0.66667" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<rect x="836" y="278" width="76" height="19" rx="9" fill="#4ade80"/>
+<text x="874" y="291" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="middle">SELECTED</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.66667;0.91254" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/>
+<rect x="836" y="278" width="76" height="19" rx="9" fill="#4ade80"/>
+<text x="874" y="291" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="middle">SELECTED</text>
+</g>
+<text x="600" y="442" font-size="12" fill="#94a3b8" font-weight="600" text-anchor="middle">Selected agents run one after another. Skipped agents are bypassed.</text>
+<rect x="40" y="472" width="200" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<rect x="40" y="472" width="200" height="84" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.22442;0.24422" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="40" y="472" width="200" height="84" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.51815;0.53795" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="40" y="472" width="200" height="84" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.78383;0.80363" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<text x="140.0" y="500.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Itinerary agent</text>
+<text x="140.0" y="518.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">Writes the draft,</text>
+<text x="140.0" y="534.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">or revises it</text>
+<rect x="300" y="472" width="220" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<rect x="300" y="472" width="220" height="84" rx="12" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.25413;0.28713" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="300" y="472" width="220" height="84" rx="12" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.54785;0.58086" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="300" y="472" width="220" height="84" rx="12" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.81353;0.84653" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<text x="410.0" y="500.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Human approval</text>
+<text x="410.0" y="518.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">Graph pauses: interrupt()</text>
+<text x="410.0" y="534.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">Approve or give feedback</text>
+<rect x="640" y="472" width="170" height="86" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<rect x="640" y="472" width="170" height="86" rx="12" fill="#4ade80" fill-opacity="0.18" stroke="#4ade80" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.30363;0.32673" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="640" y="472" width="170" height="86" rx="12" fill="#4ade80" fill-opacity="0.18" stroke="#4ade80" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.86304;0.88614" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<text x="725.0" y="501.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Final agent</text>
+<text x="725.0" y="519.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">Runs only after</text>
+<text x="725.0" y="535.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">you approve</text>
+<rect x="830" y="472" width="90" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<rect x="830" y="472" width="90" height="84" rx="12" fill="#4ade80" fill-opacity="0.18" stroke="#4ade80" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.33333;0.35314" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<rect x="830" y="472" width="90" height="84" rx="12" fill="#4ade80" fill-opacity="0.18" stroke="#4ade80" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.89274;0.91254" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></rect>
+<text x="875.0" y="508.0" font-size="14" fill="#f8fafc" font-weight="700" text-anchor="middle">Final plan</text>
+<text x="875.0" y="526.0" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="middle">End</text>
+<path d="M240 514 L298 514" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M520 514 L638 514" fill="none" stroke="#3f7d5a" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M340 556 C340 606 258 606 256 548 L248 250 C248 205 300 222 335 184" fill="none" stroke="#b08d2f" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M810 514 L828 514" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M340 556 C340 606 258 606 256 548 L248 250 C248 205 300 222 335 184" fill="none" stroke="#fbbf24" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.58086;0.63036" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/></path>
+<text x="579" y="502" font-size="12" fill="#4ade80" font-weight="700" text-anchor="middle">✔ Approved</text>
+<text x="300" y="628" font-size="12.5" fill="#fbbf24" font-weight="700" text-anchor="start">↺ Feedback loop: back through the guardrail to the Supervisor, then a new draft for review</text>
+<text x="300" y="646" font-size="11.5" fill="#a8b6ca" font-weight="400" text-anchor="start">Repeats until you approve. Blocked feedback is not applied: you stay on the current draft.</text>
+<rect x="40" y="666" width="880" height="46" rx="10" fill="#111c33" stroke="#334155"/>
+<text x="480" y="686" font-size="12.5" fill="#cbd5e1" font-weight="400" text-anchor="middle">LangGraph orchestrates the steps  •  PostgreSQL checkpoints save each thread, so it can resume after review</text>
+<text x="480" y="704" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">The guardrail and the supervisor are two steps inside the same LangGraph node.</text>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.01320;0.02310" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M190 138 L238 138" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.01320;0.02310;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.03795;0.04785" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M430 138 L478 138" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.03795;0.04785;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.08746;0.10396" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M600 182 C600 240 132 218 132 286" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.08746;0.10396;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.11881;0.13366" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M132 372 C132 412 364 412 364 372" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.11881;0.13366;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.14851;0.16337" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M364 372 C364 412 596 412 596 372" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.14851;0.16337;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.17822;0.19307" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M596 372 C596 412 828 412 828 372" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.17822;0.19307;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.20792;0.22442" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M828 372 C828 438 140 408 140 470" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.20792;0.22442;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.24422;0.25413" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M240 514 L298 514" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.24422;0.25413;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#4ade80" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.28713;0.30363" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M520 514 L638 514" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.28713;0.30363;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#4ade80" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.32673;0.33333" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M810 514 L828 514" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.32673;0.33333;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.36634;0.37624" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M190 138 L238 138" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.36634;0.37624;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.39109;0.40099" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M430 138 L478 138" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.39109;0.40099;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.44059;0.45710" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M600 182 C600 240 364 218 364 286" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.44059;0.45710;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.47195;0.48680" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M364 372 C364 412 828 412 828 372" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.47195;0.48680;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.50165;0.51815" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M828 372 C828 438 140 408 140 470" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.50165;0.51815;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.53795;0.54785" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M240 514 L298 514" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.53795;0.54785;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#fbbf24" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.58086;0.63036" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M340 556 C340 606 258 606 256 548 L248 250 C248 205 300 222 335 184" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.58086;0.63036;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.65677;0.66667" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M430 138 L478 138" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.65677;0.66667;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.70627;0.72277" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M600 182 C600 240 364 218 364 286" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.70627;0.72277;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.73762;0.75248" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M364 372 C364 412 828 412 828 372" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.73762;0.75248;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.76733;0.78383" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M828 372 C828 438 140 408 140 470" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.76733;0.78383;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.80363;0.81353" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M240 514 L298 514" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.80363;0.81353;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#4ade80" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.84653;0.86304" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M520 514 L638 514" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.84653;0.86304;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#4ade80" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.88614;0.89274" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M810 514 L828 514" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.88614;0.89274;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#f87171" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.92574;0.93564" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M190 138 L238 138" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.92574;0.93564;1.00000" keyPoints="0;0;1;1"/></circle>
+<circle r="7" fill="#f87171" stroke="#f8fafc" stroke-width="1.5" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.00000;0.95545;0.97030" calcMode="discrete" dur="60.6s" repeatCount="indefinite"/><animateMotion path="M300 182 C300 232 262 232 222 232" dur="60.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.95545;0.97030;1.00000" keyPoints="0;0;1;1"/></circle>
 </svg>

@@ -11,7 +11,7 @@ The app is deployed on Render:
 
 ## Application workflow
 
-![Animated TripMate AI workflow: the supervisor and guardrail check the request, the selected specialist agents run in order, the itinerary agent writes a draft, a person approves it or gives feedback, and the final agent writes the plan. Unrelated or harmful requests are blocked.](docs/workflow.svg)
+![Animated TripMate AI workflow: the input guardrail checks the request, the supervisor agent decides which specialist agents run and which are skipped, the itinerary agent writes a draft, and a person reviews it. On approval the final agent writes the final plan. Feedback goes back through the guardrail to the supervisor, which picks agents again, and the revised draft returns for review until it is approved. Unrelated or harmful requests are blocked.](docs/workflow.svg)
 
 Key ideas:
 - Multi-agent coordination using LangGraph and MCP
